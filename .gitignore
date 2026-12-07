@@ -1,0 +1,7 @@
+.env
+__pycache__/
+*.py[cod]
+semgrep-report.json
+trivy-*-report.json
+zap-report.json
+zap-report.html

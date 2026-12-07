@@ -1,0 +1,83 @@
+groups:
+  - name: platform-health
+    rules:
+      - alert: NginxExporterDown
+        expr: up{job="nginx-exporter"} == 0
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: Nginx metrics exporter is unavailable
+          description: Prometheus has been unable to scrape the Nginx exporter for two minutes.
+
+      - alert: WebmailHealthCheckFailed
+        expr: probe_success{job="webmail-health"} == 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: Webmail health check is failing
+          description: The webmail health endpoint has failed its HTTP probe for two minutes.
+
+      - alert: WebmailProbeUnavailable
+        expr: up{job="webmail-health"} == 0
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: Webmail health probe is unavailable
+          description: Prometheus has been unable to run the webmail HTTP probe for two minutes.
+
+      - alert: WebmailHighResponseLatency
+        expr: probe_duration_seconds{job="webmail-health"} > 2
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: Webmail health endpoint is responding slowly
+          description: The webmail health endpoint has taken over two seconds to respond for five minutes.
+
+      - alert: NginxHighActiveConnections
+        expr: nginx_connections_active > 100
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: Nginx active connections are elevated
+          description: Nginx has had more than 100 active connections for five minutes.
+
+      - alert: ContainerMetricsUnavailable
+        expr: up{job="cadvisor"} == 0
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: Container resource metrics are unavailable
+          description: Prometheus has been unable to scrape cAdvisor for two minutes.
+
+      - alert: HostHighCpuUsage
+        expr: rate(container_cpu_usage_seconds_total{id="/"}[5m]) > 0.8
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: Docker host CPU usage is elevated
+          description: The Docker host has used more than 0.8 CPU cores for five minutes.
+
+      - alert: HostHighMemoryUsage
+        expr: container_memory_working_set_bytes{id="/"} > 524288000
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: Docker host memory usage is elevated
+          description: The Docker host has exceeded 500 MiB of working-set memory for five minutes.
+
+      - alert: TempoUnavailable
+        expr: up{job="tempo"} == 0
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: Trace collection is unavailable
+          description: Prometheus has been unable to scrape Tempo for two minutes.

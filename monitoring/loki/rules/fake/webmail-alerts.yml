@@ -1,0 +1,23 @@
+groups:
+  - name: webmail-http
+    interval: 30s
+    rules:
+      - alert: ElevatedHttpServerErrors
+        expr: sum(count_over_time({job="nginx", status=~"5.."}[5m])) > 5
+        for: 1m
+        labels:
+          severity: critical
+          category: availability
+        annotations:
+          summary: Elevated HTTP 5xx error count
+          description: More than 5 HTTP 5xx responses were logged over 5 minutes.
+
+      - alert: ElevatedUnauthorizedRequests
+        expr: sum(count_over_time({job="nginx", status=~"401|403"}[5m])) > 20
+        for: 2m
+        labels:
+          severity: warning
+          category: security
+        annotations:
+          summary: Elevated HTTP 401/403 request count
+          description: More than 20 HTTP 401/403 responses were logged over 5 minutes.

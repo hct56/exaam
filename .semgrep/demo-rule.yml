@@ -1,0 +1,9 @@
+rules:
+  - id: demo.synthetic-security-finding
+    languages:
+      - php
+    severity: WARNING
+    message: >-
+      Synthetic security-test marker detected. This fixture is non-exploitable;
+      review the finding in the SAST output.
+    pattern: "'Simulated plugin vulnerability finding'"
