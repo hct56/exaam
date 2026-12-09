@@ -73,7 +73,7 @@ jobs:
         run: python3 scripts/check_semgrep_report.py semgrep-report.json
 
       - name: SCA, secret and IaC scans
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.28.0
         with:
           scan-type: fs
           scan-ref: .
@@ -87,7 +87,7 @@ jobs:
         run: docker build --tag devsecops-webmail-app:${{ github.sha }} ./app
 
       - name: Scan application image
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.28.0
         with:
           image-ref: devsecops-webmail-app:${{ github.sha }}
           scanners: vuln
